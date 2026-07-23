@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LED Matrix Controller</title>
+
+    <style>
+        body {
+            background: #0d1117;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            background: #161b22;
+            border-radius: 15px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        label {
+            display: block;
+            margin-top: 25px;
+            color: #8b949e;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            appearance: none;
+            height: 8px;
+            border-radius: 10px;
+            background: #30363d;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #58a6ff;
+            cursor: pointer;
+        }
+
+        .value-display {
+            margin-top: 10px;
+            font-size: 26px;
+            color: #58a6ff;
+            font-weight: bold;
+        }
+
+        #status {
+            margin-top: 25px;
+            color: #8b949e;
+            font-size: 14px;
+        }
+
+        .error-message {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #da3633;
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>LED Matrix Controller</h1>
+
+        <!-- DELAY SLIDER -->
+        <label for="delaySlider">Blink Delay</label>
+        <input
+            type="range"
+            id="delaySlider"
+            min="500"
+            max="4000"
+            step="1"
+            value="1000"
+        >
+        <div id="sliderValue" class="value-display">1000 ms</div>
+
+        <!-- BRIGHTNESS SLIDER -->
+        <label for="brightnessSlider">LED Brightness</label>
+        <input
+            type="range"
+            id="brightnessSlider"
+            min="0"
+            max="255"
+            step="1"
+            value="255"
+        >
+        <div id="brightnessValue" class="value-display">255</div>
+
+        <!-- STATUS -->
+        <div id="status">Connecting...</div>
+
+        <!-- ERROR CONTAINER -->
+        <div id="error-container" class="error-message" style="display: none;"></div>
+    </div>
+
+    <!-- Official Arduino App Lab Scripts -->
+    <script src="libs/socket.io.min.js"></script>
+    <script src="libs/arduino.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
